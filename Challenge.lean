@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Algebra.Group.Subgroup
+public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.RingTheory.PowerSeries.Derivative
@@ -27,6 +29,8 @@ group `U(d_1) ⊗ ... ⊗ U(d_p)`, negatively resolving MathOverflow question 15
 -/
 
 @[expose] public section
+
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow158540
 
@@ -666,7 +670,7 @@ theorem connected_overgroup_count_and_egf {p : ℕ} {d : Fin p → ℕ} (hp : 1 
         bellNumber (activeFactors d).card ↔ (qubitFactors d).card ≤ 2) ∧
     ([0, 1, 2, 3, 4, 5, 6, 7, 8].map qubitConnectedCount =
       [1, 1, 2, 6, 20, 78, 350, 1732, 9378]) ∧
-    PowerSeries.derivative ℚ qubitConnectedEGF =
+    PowerSeries.derivative qubitConnectedEGF =
       ((2 : ℚ) • PowerSeries.exp ℚ - 1 - PowerSeries.X) * qubitConnectedEGF ∧
     qubitConnectedEGF =
       PowerSeries.subst

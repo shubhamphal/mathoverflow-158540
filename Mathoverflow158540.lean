@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Algebra.Group.Subgroup
+public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -7860,7 +7862,7 @@ theorem connected_overgroup_count_and_egf {p : ℕ} {d : Fin p → ℕ} (hp : 1 
         bellNumber (activeFactors d).card ↔ (qubitFactors d).card ≤ 2) ∧
     ([0, 1, 2, 3, 4, 5, 6, 7, 8].map qubitConnectedCount =
       [1, 1, 2, 6, 20, 78, 350, 1732, 9378]) ∧
-    PowerSeries.derivative ℚ qubitConnectedEGF =
+    PowerSeries.derivative qubitConnectedEGF =
       ((2 : ℚ) • PowerSeries.exp ℚ - 1 - PowerSeries.X) * qubitConnectedEGF ∧
     qubitConnectedEGF =
       PowerSeries.subst
@@ -7949,7 +7951,7 @@ theorem connected_overgroup_count_and_egf {p : ℕ} {d : Fin p → ℕ} (hp : 1 
   · norm_num[factorial]
   · have:2<=k+2:=by omega
     simp[this,div_eq_mul_inv]
- have Z:PowerSeries.derivative ℚ xA=W*xA:=by
+ have Z:PowerSeries.derivative xA=W*xA:=by
   ext q;rw[PowerSeries.coeff_derivative,show coeff (q+1) xA=(qY
    (q+1):ℚ)/((q+1).factorial:ℚ) from coeff_mk _
    _,PowerSeries.coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun k m =>
@@ -7971,7 +7973,7 @@ theorem connected_overgroup_count_and_egf {p : ℕ} {d : Fin p → ℕ} (hp : 1 
   have d4:((q-k).factorial:ℚ)≠0:=Z2 (Nat.factorial_ne_zero _);field_simp[ba,d3,d4];rw[<-d1];ring
  set A:PowerSeries ℚ :=(2:ℚ)•(PowerSeries.exp ℚ-1)-PowerSeries.X-(1/2:ℚ)•PowerSeries.X^2
  have b1:constantCoeff A=0:=by simp[A,PowerSeries.constantCoeff_X]
- have b2:HasSubst A:=HasSubst.of_constantCoeff_zero' b1;have ac:PowerSeries.derivative ℚ A=W:=by
+ have b2:HasSubst A:=HasSubst.of_constantCoeff_zero' b1;have ac:PowerSeries.derivative A=W:=by
   ext k;simp only[A,W,map_sub,map_smul,PowerSeries.coeff_derivative,PowerSeries.coeff_exp,aM,qM,xO,
    PowerSeries.coeff_one,PowerSeries.coeff_X,PowerSeries.coeff_X_pow]
   rcases k with _|_|k
@@ -7985,9 +7987,9 @@ theorem connected_overgroup_count_and_egf {p : ℕ} {d : Fin p → ℕ} (hp : 1 
      show k+2≠0 by omega,show k+2≠1 by omega,↓reduceIte,hf]
     have dw:(((k+2:ℕ):ℚ)+1)=((k+3:ℕ):ℚ):=by push_cast;ring
     rw[dw];field_simp[e1,dm];ring
- set G:PowerSeries ℚ:=PowerSeries.subst A (PowerSeries.exp ℚ);have ad:PowerSeries.derivative ℚ
+ set G:PowerSeries ℚ:=PowerSeries.subst A (PowerSeries.exp ℚ);have ad:PowerSeries.derivative
   G=W*G:=by
-  change PowerSeries.derivative ℚ (PowerSeries.subst A (PowerSeries.exp ℚ))=W*G
+  change PowerSeries.derivative (PowerSeries.subst A (PowerSeries.exp ℚ))=W*G
   rw[PowerSeries.derivative_subst b2,PowerSeries.derivative_exp,ac,xC2]
  have cm:coeff 0 G=1:=by
   rw[PowerSeries.coeff_zero_eq_constantCoeff];dsimp only[G]
