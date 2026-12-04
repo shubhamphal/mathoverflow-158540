@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow158540.automatic_unitarity",
+    "Mathoverflow158540.cartan_vonNeumann_unitary",
+    "Mathoverflow158540.connected_overgroup_classification",
+    "Mathoverflow158540.normalizer_split_exact",
+    "Mathoverflow158540.compact_overgroup_classification",
+    "Mathoverflow158540.every_overgroup_partitionPerm_iff",
+    "Mathoverflow158540.every_overgroup_swapGenerated_iff",
+    "Mathoverflow158540.connected_overgroup_count_and_egf",
+    "Mathoverflow158540.bipartite_classification",
+    "Mathoverflow158540.tripartite_classification",
+    "Mathoverflow158540.four_qubit_classification",
+    "Mathoverflow158540.tensorProd_one",
+    "Mathoverflow158540.tensorProd_mul",
+    "Mathoverflow158540.units_inv_eq_of_left_inv",
+    "Mathoverflow158540.listProd_sort_eq_blockDim",
+    "Mathoverflow158540.sort_get_eq_orderIso",
+    "Mathoverflow158540.blockAut_inv_mem",
+    "Mathoverflow158540.evenBil_of_blockAut_inv",
+    "Mathoverflow158540.pairwiseDisjoint_unique_block",
+    "Mathoverflow158540.partPermFun_left_inv",
+    "Mathoverflow158540.partPermFun_right_inv",
+    "Mathoverflow158540.permMat_mul",
+    "Mathoverflow158540.permMat_one",
+    "Mathoverflow158540.reflPermFun_involutive",
+    "Mathoverflow158540.isotypicSet_zero_mem",
+    "Mathoverflow158540.isotypicSet_add_mem",
+    "Mathoverflow158540.isotypicSet_smul_mem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

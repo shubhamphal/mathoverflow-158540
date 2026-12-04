@@ -1,0 +1,253 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Classification of Compact Matrix Groups Between Local Unitaries and Full Unitaries (MathOverflow 158540)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution and structural
+    classification for MathOverflow question 158540 ("Groups of operators
+    between local unitaries and full unitaries", posed by Nathaniel Johnston on
+    February 24, 2014), together with the companion AMS LaTeX paper in
+    paper/mathoverflow_158540.tex. For every p >= 1 and every dimension tuple
+    d = (d_1, ..., d_p) with d_i >= 1, we classify all compact subgroups G of
+    GL(C^{d_1} (x) ... (x) C^{d_p}) (both connected and disconnected)
+    containing the local unitary group LU(d) = U(d_1) (x) ... (x) U(d_p): (1)
+    automatic unitarity G <= U(V) via Haar averaging and Schur's lemma plus a
+    self-contained unitary Cartan-von Neumann theorem; (2) an exact
+    inclusion-preserving bijection between connected compact overgroups and
+    marked partitions (P, M) of A(d) = {i : d_i >= 2} marking pure-qubit blocks
+    B with |B| >= 3 (yielding USp(V_B, J_B) for odd |B| and USO^+(V_B, J_B) for
+    even |B|, versus SU(V_B) unmarked), with exact Lie algebras and real
+    dimensions; (3) the normalizer split exact sequence with finite component
+    group Gamma(mp) = (Z/2Z)^{M_ev} |x BlockAut(mp) and finite bijection
+    between all compact overgroups and pairs (mp, H) with H <= Gamma(mp); (4)
+    sharp rigidity criteria showing every compact overgroup is
+    partition-permutation iff |{i : d_i = 2}| <= 2 (disproving MathOverflow
+    158540 at d = (2, 2, 2) via the connected 37-dimensional symplectic group
+    U(1) . USp(8, J_2^{(x) 3})) and swap-generated iff additionally every
+    partition of A(d) has an exhaustive dimension profile; and (5) exact
+    connected counts, the qubit exponential generating function
+    exp(2(e^X - 1) - X - X^2/2) with initial values (1, 1, 2, 6, 20, 78, 350,
+    1732, 9378), and complete bipartite, tripartite ((6, 11) for (2, 2, 2) and
+    (5, 10) for (m, m, m), m >= 3), and four-qubit ((20, 59) with 121-dim
+    orthogonal pair containing all pairwise qubit swaps in G_so) censuses.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.RT", "math.GR", "quant-ph"]
+  msc2020: ["22E46", "15A69", "17B20", "20G20", "81P40"]
+
+sources:
+  - title: "Classification of Compact Matrix Groups Between Local Unitaries and Full Unitaries"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_158540.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 158540 and complete classification of all connected and disconnected compact subgroups of GL(C^{d_1} (x) ... (x) C^{d_p}) containing U(d_1) (x) ... (x) U(d_p) for all p >= 1 and d_i >= 1, including the normalizer semidirect-product structure, sharp partition-permutation and swap-generation criteria, connected overgroup recurrences and exponential generating function, and bipartite, tripartite, and four-qubit censuses; all eleven main theorems are proved completely in Mathoverflow158540.lean."
+  - title: "Groups of operators between local unitaries and full unitaries"
+    authors:
+      - "Nathaniel Johnston"
+    type: "web"
+    location: "https://mathoverflow.net/questions/158540"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on February 24, 2014, asking whether every compact group of operators on C^{d_1} (x) ... (x) C^{d_p} containing the local unitary group U(d_1) (x) ... (x) U(d_p) is obtained by grouping subsets of tensor factors into merged unitary blocks and adjoining swap operators between blocks of equal dimension."
+  - title: "Linear operators preserving certain functions on singular values of matrices"
+    authors:
+      - "Chi-Kwong Li"
+      - "Nam-Kiu Tsing"
+    type: "paper"
+    location: "https://doi.org/10.1080/03081089008817970"
+    relationship: "background"
+    note: "Establishes the bipartite p = 2 classification of linear operators and compact symmetry groups containing U(d_1) (x) U(d_2)."
+  - title: "Overgroups of some classical linear groups with applications to linear preserver problems"
+    authors:
+      - "D. Z. Djokovic"
+      - "Chi-Kwong Li"
+    type: "paper"
+    location: "https://doi.org/10.1016/0024-3795(94)90480-4"
+    relationship: "background"
+    note: "Classifies connected overgroups of bipartite Kronecker products of classical groups (p = 2), cited in the formulation of MathOverflow question 158540."
+  - title: "Invertible preservers and algebraic groups III: preservers of unitary similarity (congruence) invariants and overgroups of some unitary subgroups"
+    authors:
+      - "Robert M. Guralnick"
+      - "Chi-Kwong Li"
+    type: "paper"
+    location: "https://doi.org/10.1080/03081089708818528"
+    relationship: "background"
+    note: "Studies algebraic and compact overgroups of unitary subgroups including bipartite tensor products."
+  - title: "Symmetry criteria for quantum simulability of effective interactions"
+    authors:
+      - "Zoltan Zimboras"
+      - "Robert Zeier"
+      - "Thomas Schulte-Herbrueggen"
+      - "Daniel Burgarth"
+    type: "paper"
+    location: "https://doi.org/10.1103/PhysRevA.92.042309"
+    relationship: "background"
+    note: "Identifies the parity-restricted odd-body Pauli Lie algebras sp(2^{q-1}) and so(2^q) generated by single-qubit Hamiltonians and odd-weight multi-qubit interactions."
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  build_system: "lake"
+  dependencies:
+    - name: "mathlib"
+      version: "v4.35.0-rc2"
+
+declarations:
+  main:
+    - "Mathoverflow158540.automatic_unitarity"
+    - "Mathoverflow158540.cartan_vonNeumann_unitary"
+    - "Mathoverflow158540.connected_overgroup_classification"
+    - "Mathoverflow158540.normalizer_split_exact"
+    - "Mathoverflow158540.compact_overgroup_classification"
+    - "Mathoverflow158540.every_overgroup_partitionPerm_iff"
+    - "Mathoverflow158540.every_overgroup_swapGenerated_iff"
+    - "Mathoverflow158540.connected_overgroup_count_and_egf"
+    - "Mathoverflow158540.bipartite_classification"
+    - "Mathoverflow158540.tripartite_classification"
+    - "Mathoverflow158540.four_qubit_classification"
+  definitions:
+    - "Mathoverflow158540.TensorIdx"
+    - "Mathoverflow158540.BlockIdx"
+    - "Mathoverflow158540.blockDim"
+    - "Mathoverflow158540.tensorProd"
+    - "Mathoverflow158540.partTensor"
+    - "Mathoverflow158540.localUnitaryGroup"
+    - "Mathoverflow158540.IsCompactOvergroup"
+    - "Mathoverflow158540.activeFactors"
+    - "Mathoverflow158540.qubitFactors"
+    - "Mathoverflow158540.quditFactors"
+    - "Mathoverflow158540.IsSetPartition"
+    - "Mathoverflow158540.MarkedPartition"
+    - "Mathoverflow158540.MarkedPartition.evenBilBlocks"
+    - "Mathoverflow158540.blockSympJ"
+    - "Mathoverflow158540.blockBilinearUnitarySet"
+    - "Mathoverflow158540.blockFactorSet"
+    - "Mathoverflow158540.blockLieDim"
+    - "Mathoverflow158540.blockReflPerm"
+    - "Mathoverflow158540.blockIdxEquivFin"
+    - "Mathoverflow158540.blockTransport"
+    - "Mathoverflow158540.BlockAut"
+    - "Mathoverflow158540.ComponentGroup"
+    - "Mathoverflow158540.blockAutActRefl"
+    - "Mathoverflow158540.partPermEquiv"
+    - "Mathoverflow158540.permToGL"
+    - "Mathoverflow158540.reflPermEquiv"
+    - "Mathoverflow158540.componentElem"
+    - "Mathoverflow158540.connectedOvergroup"
+    - "Mathoverflow158540.OvergroupDatum"
+    - "Mathoverflow158540.classifiedOvergroup"
+    - "Mathoverflow158540.partitionUnitaryGroup"
+    - "Mathoverflow158540.IsPartitionPermOvergroup"
+    - "Mathoverflow158540.IsSwapGeneratedOvergroup"
+    - "Mathoverflow158540.IsSwapExhaustiveDimProfile"
+    - "Mathoverflow158540.bellNumber"
+    - "Mathoverflow158540.qubitConnectedCount"
+    - "Mathoverflow158540.connectedOvergroupCount"
+    - "Mathoverflow158540.qubitConnectedEGF"
+    - "Mathoverflow158540.matrixLieAlg"
+    - "Mathoverflow158540.glMatrixSet"
+    - "Mathoverflow158540.glIdentityComponent"
+    - "Mathoverflow158540.factorTraceProj"
+    - "Mathoverflow158540.isotypicSet"
+    - "Mathoverflow158540.isotypicSubmodule"
+    - "Mathoverflow158540.markedPartitionFamily"
+    - "Mathoverflow158540.markedPartitionLieAlg"
+    - "Mathoverflow158540.pauliZ3"
+
+status:
+  completeness: "complete"
+  scope: >-
+    Complete formalization in Mathoverflow158540.lean without sorry, custom
+    axioms, decide tactic, native_decide, or heartbeat overrides of all eleven
+    main theorems and all supporting compact-group, Lie-algebra,
+    marked-partition, semidirect-normalizer, and generating-function
+    definitions, relying only on thirty-eight fine-grained Mathlib modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 150 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 158540 (Nathaniel Johnston, February 2014); formalized completely from elementary linear algebra, matrix exponentials, Haar integration, and point-set topology without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all eleven exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 158540, independent exact rational verification of the marked-partition recurrences, exponential generating function exp(2(e^X - 1) - X - X^2/2), disconnected subgroup-lattice counts across small dimension profiles (including (6, 11) for (2, 2, 2) and (20, 59) for (2, 2, 2, 2)), and the 37-dimensional symplectic and 121-dimensional orthogonal overgroups, and programmatic alignment audit against paper/mathoverflow_158540.tex."
+
+alignment:
+  namespace: "Mathoverflow158540"
+  statements:
+    - source: "Theorem 1.3(1) (paper/mathoverflow_158540.tex); automatic unitarity and closedness of compact overgroups of LU(d)"
+      lean: "Mathoverflow158540.automatic_unitarity"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves via Haar averaging and Schur's lemma on LU(d) that every compact subgroup G <= GL(V) containing LU(d) is closed and contained in U(V)."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_158540.tex); self-contained unitary Cartan-von Neumann theorem"
+      lean: "Mathoverflow158540.cartan_vonNeumann_unitary"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves every compact unitary subgroup G <= GL(n, C) has compact path-connected normal finite-index identity component G_0 = <exp(Lie(G))> with Lie(G_0) = Lie(G)."
+    - source: "Theorem 1.4 (paper/mathoverflow_158540.tex); classification, Lie algebras, dimensions, and lattice of connected compact overgroups"
+      lean: "Mathoverflow158540.connected_overgroup_classification"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Establishes the inclusion-preserving bijection mp |-> G^0(mp) between MarkedPartition d and connected compact overgroups of LU(d), with exact Lie algebra and real dimension."
+    - source: "Theorem 1.5 (paper/mathoverflow_158540.tex); normalizer split exact sequence with ComponentGroup mp"
+      lean: "Mathoverflow158540.normalizer_split_exact"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves componentElem mp is a splitting homomorphism Gamma(mp) -> N_{U(V)}(G^0(mp)) giving unique coset decomposition modulo G^0(mp)."
+    - source: "Theorem 1.6 (paper/mathoverflow_158540.tex); classification, finiteness, and exact count of all compact overgroups"
+      lean: "Mathoverflow158540.compact_overgroup_classification"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Establishes the bijection (mp, H) |-> G(mp, H) from OvergroupDatum d onto all compact overgroups of LU(d), proving finiteness and exact total cardinality."
+    - source: "Theorem 1.7(1) (paper/mathoverflow_158540.tex); sharp partition-permutation threshold |Q(d)| <= 2 and intertwiner invariance"
+      lean: "Mathoverflow158540.every_overgroup_partitionPerm_iff"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves every (or every connected) compact overgroup is partition-permutation iff |qubitFactors d| <= 2, invariant under arbitrary unitary block intertwiners."
+    - source: "Theorem 1.7(2) (paper/mathoverflow_158540.tex); sharp pairwise-swap generation criterion"
+      lean: "Mathoverflow158540.every_overgroup_swapGenerated_iff"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves every compact overgroup is swap-generated iff |qubitFactors d| <= 2 and every partition of activeFactors d has an exhaustive dimension profile."
+    - source: "Theorem 1.8 (paper/mathoverflow_158540.tex); connected overgroup count c(q, s), differential equation, and qubit EGF"
+      lean: "Mathoverflow158540.connected_overgroup_count_and_egf"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves |MP(d)| = c(q, s), c(q, s) = B_{|A(d)|} iff q <= 2, c(0..8) = (1, 1, 2, 6, 20, 78, 350, 1732, 9378), C' = (2 e^X - 1 - X) C, and C(X) = exp(2(e^X - 1) - X - X^2/2)."
+    - source: "Theorem 1.9(1) (paper/mathoverflow_158540.tex); bipartite classification and two-qubit magic coincidence"
+      lean: "Mathoverflow158540.bipartite_classification"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Recovers the bipartite p = 2 count (3 if d_0 = d_1 else 2, all swap-generated) and proves U(1) . USO^+(4, J_2 (x) J_2) = LU(2, 2)."
+    - source: "Theorem 1.9(2) (paper/mathoverflow_158540.tex); tripartite classification, 3-qubit (6, 11) symplectic disproof, and higher-qudit (5, 10) census"
+      lean: "Mathoverflow158540.tripartite_classification"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Classifies p = 3 (d_i >= 2), establishes the (6, 11) census for (2, 2, 2) with the 37-dimensional symplectic counterexample G_sp generated over LU(2, 2, 2) by exp(i t Z^{(x) 3}), and proves (5, 10) with alternating non-swap overgroup for (m, m, m), m >= 3."
+    - source: "Theorem 1.9(3) (paper/mathoverflow_158540.tex); four-qubit (20, 59) census and 121-dimensional orthogonal pair"
+      lean: "Mathoverflow158540.four_qubit_classification"
+      module: "Mathoverflow158540"
+      status: "proved"
+      note: "Proves the four-qubit counts 20 connected and 59 total compact overgroups and constructs the 121-dimensional pair (G_so, G_o) with every pairwise qubit swap inside G_so."
